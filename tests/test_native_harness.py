@@ -126,7 +126,7 @@ def test_failed_state_is_not_overwritten_by_bridge_close(run):
 def test_missing_dependency_has_actionable_setup(monkeypatch):
     monkeypatch.setattr(native.shutil, 'which', lambda name: '/bin/' + name)
     monkeypatch.setattr(native, 'BRIDGE', Path('/nonexistent/bridge'))
-    assert 'npm ci' in native.setup_error('claude')
+    assert 'npm run bootstrap' in native.setup_error('claude')
     assert native.setup_error('codex') is None
 
 

@@ -50,7 +50,7 @@ def setup_error(provider: str) -> str | None:
     if not shutil.which("node"):
         return "Install Node.js 20 or newer for native agent conversations."
     if provider == "claude" and not (BRIDGE / "node_modules/@anthropic-ai/claude-agent-sdk/package.json").is_file():
-        return "Install the Claude bridge dependency: cd weight-space-ide/bridge && npm ci"
+        return "Install the Claude bridge dependency: cd weight-space-ide/bridge && npm run bootstrap"
     return None
 
 

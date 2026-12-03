@@ -402,11 +402,12 @@ and opens a native conversation there (or launches a legacy one-shot harness).
 | custom | any command; `{brief}` `{mcp_config}` `{url}` `{dir}` are substituted | legacy one-shot path |
 
 For native conversations, install Node.js 20+ and the relevant agent CLI. Existing CLI
-logins work automatically. Claude additionally needs the bridge dependency:
+logins work automatically. Claude additionally needs the bridge dependency (vendored
+transitive packages plus the official Agent SDK; see [`bridge/VENDOR.md`](bridge/VENDOR.md)):
 
 ```sh
 cd bridge
-npm ci --omit=optional --ignore-scripts
+npm run bootstrap
 npm test
 ```
 
@@ -609,7 +610,7 @@ wsp/lifecycle.py    shutdown
 wsp/server.py       HTTP API; web/ is the browser app (no build step)
 wsp/hub.py, zoo.py  Hub access; bundled models
 wsp/model.py        the forward pass of this project's own small models
-bridge/             the Node bridge to the Claude Agent SDK and the Codex app-server (npm test)
+bridge/             the Node bridge to the Claude Agent SDK and the Codex app-server (vendor/ + npm run bootstrap; npm test)
 native/             the packed CPU and Metal kernels, built by scripts/build_packed.py and build_packed_metal.py
 scripts/            native builds, guarded GGUF validations, the comparisons with Heretic
 examples/           two complete weight-script programs
