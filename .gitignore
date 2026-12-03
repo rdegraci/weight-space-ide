@@ -3,7 +3,9 @@
 .pytest_cache/
 __pycache__/
 workspaces/
+# Runtime install/link tree only — committed deps live in bridge/vendor/
 bridge/node_modules/
+bridge/.npm-cache/
 **/atlas/build.lock
 .venv/
 *.gguf
@@ -14,3 +16,4 @@ bridge/node_modules/
 config.local.json
 config.local.json.lock
 **/agent/conversations/
+notes
